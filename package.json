@@ -1,0 +1,50 @@
+{
+  "name": "opencode-pill",
+  "version": "0.1.0",
+  "description": "Always-on-top compact pill showing status across all opencode windows",
+  "main": "main.js",
+  "author": "dalongju",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "bash scripts/build-icon.sh",
+    "pack": "npm run icon && electron-builder --dir",
+    "dist": "npm run icon && electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "ai.opencode.pill",
+    "productName": "OpenCode Pill",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "${productName} ${version}",
+      "icon": false
+    }
+  }
+}

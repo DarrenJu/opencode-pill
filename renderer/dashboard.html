@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="overall-dot" class="dot green"></span>
+      <span class="brand-name">opencode</span>
+      <span id="overall-label" class="brand-state">—</span>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main class="layout">
+    <section class="col col-instances">
+      <h2>窗口实例 <span id="inst-count" class="muted"></span></h2>
+      <div id="instance-list" class="instance-list"></div>
+    </section>
+
+    <section class="col col-sessions">
+      <div class="col-head">
+        <h2>最近会话</h2>
+        <input id="search" type="search" placeholder="搜索会话…" />
+      </div>
+      <div id="session-list" class="session-list"></div>
+    </section>
+  </main>
+
+  <section id="detail-pane" class="detail-pane hidden">
+    <div class="detail-head">
+      <button id="detail-back" class="back-btn">←</button>
+      <div class="detail-title-wrap">
+        <div id="detail-title" class="detail-title"></div>
+        <div id="detail-meta" class="detail-meta"></div>
+      </div>
+    </div>
+    <div id="detail-messages" class="detail-messages"></div>
+  </section>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
